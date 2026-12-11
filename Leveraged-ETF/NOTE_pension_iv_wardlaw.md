@@ -201,6 +201,9 @@ n_{m,-e,u}=\frac{\sum_{k\neq e}P_{k,u-1}\,\Delta N_{mk,u}}{\sum_{k\neq e}P_{k,u-
 $$
 
 - Net, not gross: sales count. This is the manager's new money as a share of its start-of-quarter portfolio.
+- Leave out ETF $e$ so the shift does not contain the manager's own decision about $e$, which responds to $e$'s
+  fee and demand shocks. Preferably leave out every fund on $e$'s benchmark: with net flows, a switch from $e$ to a
+  same-benchmark rival would otherwise show up as new money for $e$.
 - No end-of-quarter price and no stale denominator.
 - A manager's first filing is missing, not a purchase. Winsorize at the 1st and 99th percentiles by quarter.
 
