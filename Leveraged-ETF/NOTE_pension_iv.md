@@ -1,7 +1,8 @@
 # Instruments for fund size from institutional flows
 
-Updated 12 December 2026. On Section 4.2.2 and Table 4 of Danny's coauthor note of 10 December 2026.
-Nothing here has been run. Not sent to Danny.
+11 December 2026. For Danny, from Gene; written up with Claude. On Section 4.2.2 and Table 4 of the coauthor
+note of 10 December 2026. Nothing here has been run: it is algebra on that note's definitions plus two proposed
+constructions.
 
 1. Recommended instrument for ETFs (pension managers' net new money).
 2. Instrument for mutual funds following Parker, Schoar and Sun (2023), built from the CRSP mutual fund database.
@@ -257,7 +258,7 @@ memory; check them against the WRDS data dictionary.
 | 5 | Pull assets and returns of the target-date funds and the underlying funds | `monthly_tna_ret_nav` |
 | 6 | Compute $\text{Flow}_{k,u}$, $\text{Frac}_{jk,u-1}$, $\tilde f_{k,u}$ and $Z^{TDF}_{j,q}$ | |
 
-- **Link to our sample.** Danny's fund identifier is the CRSP share-class number, so step 4 links directly.
+- **Link to our sample.** The sample's fund identifier is the CRSP share-class number, so step 4 links directly.
 - **Filters from the paper.** Drop a holding larger than the underlying class's assets; drop TDF-quarters where
   holdings sum to more than 110% or less than 90% of assets; drop quarters where the TDF grows more than 50%
   (mergers); drop TDFs under \$10 million.
@@ -302,7 +303,7 @@ it is meant to move.
 
 ### 3.2 The current instrument
 
-For pension manager $m$ and ETF $e$ (equations 4.11–4.12 of Danny's note; notation as in section 1.1, plus):
+For pension manager $m$ and ETF $e$ (equations 4.11–4.12 of the 10 December note; notation as in section 1.1, plus):
 
 | Symbol | Meaning |
 |---|---|
@@ -310,7 +311,7 @@ For pension manager $m$ and ETF $e$ (equations 4.11–4.12 of Danny's note; nota
 | $[\,\cdot\,]_+$ | The positive part: increases only, decreases set to zero |
 | $G_{me,u}$ | Dollar value of the manager's gross purchases in quarter $u$, at end-of-quarter prices |
 | $M_{m,t}$ | Manager $m$'s total reported assets at the end of quarter $t$ |
-| $g_{me,q}$ | His purchase rate |
+| $g_{me,q}$ | The purchase rate in the note |
 | $H_{me,u-1}$, $\omega_{me}$ | Manager $m$'s dollar position in $e$, and its share of all pension-held dollars of $e$ |
 
 $$
@@ -320,7 +321,7 @@ Z^{cur}_{e,q}=\sum_m\omega_{me}\,g_{me,q},\quad \omega_{me}=\frac{H_{me,u-1}}{\s
 $$
 
 Three features matter: purchases are valued at the **end-of-quarter** price $P_{k,u}$; the denominator is assets
-**four quarters earlier** ($M_{m,u-4}$, his $M_{m,q-5}$); and only **increases** are counted.
+**four quarters earlier** ($M_{m,u-4}$, the note's $M_{m,q-5}$); and only **increases** are counted.
 
 ### 3.3 Decomposition: where returns enter
 
@@ -411,8 +412,8 @@ even when true marginal cost is constant. A return-driven rise in share lowers i
 
 ### 3.7 Limits of this note
 
-- The algebra in section 3.3 is exact given his definitions. How large the return component is has not been
+- The algebra in section 3.3 is exact given the note's definitions. How large the return component is has not been
   measured.
-- Neither instrument has been built. I do not have his filings panel or WRDS access in this session.
+- Neither instrument has been built. We had neither the filings panel nor WRDS access when writing this.
 - The repaired ETF instrument will be weaker than the current one if returns are doing much of the work now. That
   would be informative, not a failure of the repair.
