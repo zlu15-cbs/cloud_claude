@@ -204,9 +204,11 @@ $$
 - No end-of-quarter price and no stale denominator.
 - A manager's first filing is missing, not a purchase. Winsorize at the 1st and 99th percentiles by quarter.
 
-**Idiosyncratic part.** Each quarter, regress $n_{m,-e,u}$ across managers on the manager's lagged equity share,
-its portfolio return $r^p_{m,u}$ and log size; keep the residual $\tilde n_{m,-e,u}$. This removes return-chasing
-and mandated rebalancing, which are functions of asset-class returns.
+**Idiosyncratic part.** Each quarter, regress $n_{m,-e,u}$ across managers on the manager's portfolio return
+$r^p_{m,u}$ and log start-of-quarter portfolio size; keep the residual $\tilde n_{m,-e,u}$. This removes the common
+movement in each quarter and the part of trading that follows the manager's own returns. (An earlier draft also
+used the lagged equity share. It is dropped: quarterly filings cover mainly listed stocks and ETFs, so that share
+is close to one for most managers and carries little information.)
 
 **Exposure: ownership fraction in shares.**
 
